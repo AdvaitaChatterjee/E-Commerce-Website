@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="images/homepage/websiteicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Your Orders - Indian Queens Wear</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background: linear-gradient(#24003d, #6b2072, #24003d);
+            background-repeat: no-repeat;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #200135;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .back-button a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-size: 1.3em;
+            transition: color 0.3s ease;
+            padding-left: 1em;
+        }
+
+        .back-button i {
+            margin-right: 0.5rem;
+        }
+
+        main {
+            flex-grow: 1;
+            padding: 1.5rem;
+            width: 1000px;
+            margin: 2rem auto;
+            background: linear-gradient(#330055, #66007a, #330055);
+            border-radius: 10px;
+            border: 2px solid rgb(205, 157, 245);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 1000px) {
+            main{
+                width: 280px;
+            }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border-bottom: 2px solid rgb(205, 157, 245);
+            padding-bottom: 1rem;
+        }
+
+        #ordersContainer {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .order-card {
+            border: 2px solid rgb(205, 157, 245);
+            border-radius: 12px;
+            padding: 1.5rem;
+            background-color: #ffffff00;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10em;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid rgb(144, 55, 216);
+        }
+
+        .order-id {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .order-date {
+            font-size: 0.9rem;
+            color: #ffffff;
+        }
+
+        .order-items-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-bottom: 2px dashed rgb(144, 55, 216);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 1em;
+            padding: 0.6rem 0;
+            border-top: 1px solid rgb(144, 55, 216);
+        }
+
+        .order-item:first-child {
+            border-top: none;
+        }
+
+        .order-item-image {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 6px;
+            background-color: #f9fafb;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .order-item-details {
+            flex-grow: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        .order-item-qty-price {
+            font-size: 0.85rem;
+            color: #ffffff;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .order-total {
+            text-align: right;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #ffffff;
+            padding-top: 1.2rem;
+            border-top: 2px solid rgb(144, 55, 216);
+        }
+
+        #noOrdersMessage {
+            text-align: center;
+            color: #ffffff;
+            font-size: 1.2rem;
+            padding: 3rem 0;
+            display: none;
+        }
+
+        footer {
+            height: 10em;
+            width: 100%;
+            background-color: #11001c;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 1em 0;
+        }
+
+
+.footer-section-1, .footer-section-2{
+    height: 5em;
+    width: 100%;
+    min-width: 200px;
+    padding: 0em;
+}
+
+.footer-section-1 {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: row;
+}
+
+.phone-area, .email-area, .location-area {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0em;
+    color: white;
+    margin-bottom: 0em;
+}
+
+.footer-section-2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profiles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2em;
+}
+
+.profile-icons {
+    font-size: 2em;
+    transition: transform 0.2s ease;
+}
+.profile-icons:hover {
+    transform: scale(1.1);
+    color: #f1f1f1;
+}
+
+        @media (max-width: 600px) {
+            main {
+                padding: 1rem;
+                margin: 1rem auto;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .order-card {
+                padding: 1rem;
+            }
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            .order-total {
+                font-size: 1.3rem;
+            }
+            .footer-section-1 {
+                flex-direction: column;
+            }
+            .order-item-details {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.2rem;
+            }
+            .order-item-qty-price {
+                text-align: left;
+            }
+        }
+
+        i{
+            color: white;
+        }
+
+        @media (max-width: 400px) {
+            header {
+                padding: 0.8rem 1rem;
+            }
+            main {
+                padding: 0.8rem;
+                margin: 0.8rem auto;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .order-item-image {
+                width: 40px;
+                height: 40px;
+            }
+            .order-item-name {
+                font-size: 0.9rem;
+            }
+            .order-item-qty-price {
+                font-size: 0.8rem;
+            }
+            footer {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            
+    footer {
+        flex-direction: column;
+        height: auto;
+        padding: 1em 0;
+    }
+    .footer-section-1, .footer-section-2, .footer-section-3 {
+        width: 90%;
+        min-width: unset;
+        margin-top: 1em;
+        margin-bottom: 1em;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .phone-area, .email-area, .location-area {
+        justify-content: center;
+    }
+.profiles {
+        justify-content: center;
+    }
+        }
+        @media (max-width: 1047px) {
+        .footer-section-1{
+            margin: 0;
+            flex-direction: column;
+            gap: 0;
+        }
+        .phone-area p, .email-area p, .location-area p{
+            margin: 0;
+        }
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="back-button"><a href="profile.html" target="_self"><p><i class="fa-solid fa-arrow-left"></i> Back To Profile Page</p></a></div>
+    </header>
+
+    <main>
+        <h1>Your Orders</h1>
+        <div id="noOrdersMessage" class="empty-message">
+            You haven't placed any orders yet.
+        </div>
+        <div id="ordersContainer">
+            
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-section-1">
+            <div class="phone-area">
+                <div class="phone-logo"><i class="fa-solid fa-phone"></i></div>
+                <div class="phone-no"><p>- (+91) 9073435724</p></div>
+            </div>
+            <div class="email-area">
+                <div class="email-logo"><i class="fa-solid fa-envelope"></i></div>
+                <div class="email"><p>- advaitachatterjee2020@gmail.com</p></div>
+            </div>
+            <div class="location-area">
+                <div class="location-logo"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="location"><p>- Ashokgarh, Kolkata, West Bengal - 700035</p></div>
+            </div>
+        </div>
+        <div class="footer-section-2">
+            <div class="profiles">
+                <i class="fa-brands fa-instagram profile-icons"></i>
+                <i class="fa-brands fa-facebook-f profile-icons"></i>
+                <i class="fa-brands fa-youtube profile-icons"></i>
+                <i class="fa-brands fa-snapchat profile-icons"></i>
+            </div>
+        </div>
+        
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            loadOrders();
+        });
+
+        function loadOrders() {
+            const ordersContainer = document.getElementById('ordersContainer');
+            const noOrdersMessage = document.getElementById('noOrdersMessage');
+            let orders = JSON.parse(sessionStorage.getItem('orders') || '[]');
+
+            ordersContainer.innerHTML = '';
+
+            if (orders.length === 0) {
+                noOrdersMessage.style.display = 'block';
+            } else {
+                noOrdersMessage.style.display = 'none';
+
+                orders.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+                orders.forEach(order => {
+                    const orderCard = document.createElement('div');
+                    orderCard.classList.add('order-card');
+
+                    const orderDate = new Date(order.timestamp).toLocaleString();
+
+                    orderCard.innerHTML = `
+                        <div class="order-header">
+                            <span class="order-id">Order ID: #${order.orderId}</span>
+                            <span class="order-date">${orderDate}</span>
+                        </div>
+                        <ul class="order-items-list">
+                            ${Object.values(order.items).map(item => `
+                                <li class="order-item">
+                                    <img src="${item.image}" alt="${item.name}" class="order-item-image" onerror="this.onerror=null;this.src='https://placehold.co/50x50/cccccc/333333?text=No+Image';">
+                                    <div class="order-item-details">
+                                        <div class="order-item-name">${item.name}</div>
+                                        <div class="order-item-qty-price">Qty: ${item.quantity} | Price: ${item.price}</div>
+                                    </div>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <div class="order-total">
+                            Total: ₹${order.total}
+                        </div>
+                    `;
+                    ordersContainer.appendChild(orderCard);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

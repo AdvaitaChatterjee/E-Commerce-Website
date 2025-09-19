@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings</title>
+    <link rel="icon" type="image/x-icon" href="images/homepage/websiteicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+    background: linear-gradient(to bottom, #11001c, #4b025a, #11001c);
+            color: #374151;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            box-sizing: border-box;
+            background-repeat: repeat;
+        }
+        * {
+            border-radius: 0.5rem;
+        }
+        header {
+            width: 100%;
+            height: 4em;
+    background-color: #200135;
+            display: flex;
+            justify-content: left;
+            align-items: center;
+            position: sticky;
+            top: 0px;
+            z-index: 50;
+        }
+        a, a.visited {
+            text-decoration: none;
+            color: #ffffff;
+        }
+        .back-button {
+            font-size: 1.3em;
+            padding-left: 5%;
+            position: absolute;
+            font-weight: bold;
+        }
+        .main-content {
+            flex-grow: 1;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 1.5rem;
+            box-sizing: border-box;
+        }
+        .page-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .settings-card {
+            background-color: #ffffff;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            color: #374151;
+            box-sizing: border-box;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group input[type="email"]:focus,
+        .form-group input[type="password"]:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+        .save-button {
+            background-color: #4f0f6d;
+            color: #ffffff;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1.125rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+        .save-button:hover {
+            background-color: #3c0a50;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .message {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 0.375rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        .message.success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .message.error {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        .hidden {
+            display: none;
+        }
+        footer {
+            height: 10em;
+            width: 100%;
+    background-color: #11001c;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 1em 0;
+        }
+        .footer-section-1, .footer-section-2, .footer-section-3 {
+            height: 5em;
+            width: 25%;
+            min-width: 200px;
+            padding: 0em;
+        }
+        .footer-section-1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .phone-area, .email-area, .location-area {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 0em;
+            color: white;
+            margin-bottom: 0em;
+        }
+        .footer-section-2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .profiles {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2em;
+        }
+        .profile-icons {
+            font-size: 2em;
+            transition: transform 0.2s ease;
+        }
+        .profile-icons:hover {
+            transform: scale(1.1);
+            color: #f1f1f1;
+        }
+        @media (max-width:765px) {
+            footer {
+                flex-direction: column;
+                height: auto;
+                padding: 1em 0;
+            }
+            .footer-section-1, .footer-section-2, .footer-section-3 {
+                width: 90%;
+                min-width: unset;
+                margin-top: 1em;
+                margin-bottom: 1em;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .phone-area, .email-area, .location-area {
+                justify-content: center;
+            }
+            .profiles {
+                justify-content: center;
+            }
+        }
+        a, a.visited{
+            text-decoration: none;
+            color: #ffffff;
+        }
+        .back-button{
+            font-size: 1.3em;
+            padding-left: 5%;
+            position: absolute;
+            font-weight: bold;
+        }
+        @media (max-width: 992px) {
+            footer {
+        flex-direction: column;
+        height: auto;
+        padding: 1em 0;
+    }
+    .footer-section-1, .footer-section-2 {
+        width: 90%;
+        min-width: unset;
+        margin-top: 1em;
+        margin-bottom: 1em;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .phone-area, .email-area, .location-area {
+        justify-content: center;
+    }
+    
+        }
+        footer {
+    height: 10em;
+    width: 100%;
+    background-color: #11001c;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-section-1, .footer-section-2{
+    height: 5em;
+    width: 100%;
+    min-width: 200px;
+    padding: 0em;
+}
+
+.footer-section-1 {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: row;
+}
+
+.phone-area, .email-area, .location-area {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0em;
+    color: white;
+    margin-bottom: 0em;
+}
+
+.footer-section-2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profiles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2em;
+}
+
+.profile-icons {
+    font-size: 2em;
+    transition: transform 0.2s ease;
+}
+.profile-icons:hover {
+    transform: scale(1.1);
+    color: #f1f1f1;
+}
+    @media (max-width: 1047px) {
+        .footer-section-1{
+            margin: 0;
+            flex-direction: column;
+            gap: 0;
+        }
+        .phone-area p, .email-area p, .location-area p{
+            margin: 0;
+        }
+    }
+
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <header>
+        <div class="back-button"><a href="profile.html" onclick="navigateToImmersive('shopping-cart-app');"><p><i class="fa-solid fa-arrow-left" style="color: #ffffff;"></i> Back To Profile Page</p></a></div>
+    </header>
+    <main class="main-content">
+        <h1 class="page-title">Account Settings</h1>
+        <div class="settings-card">
+            <form id="account-settings-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" required>
+                    <p id="name-error" class="error-message hidden">Name cannot be empty.</p>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                    <p id="email-error" class="error-message hidden">Please enter a valid email address.</p>
+                </div>
+                <div class="form-group">
+                    <label for="current-password">Current Password ( It's 'User5678' )</label>
+                    <input type="password" id="current-password">
+                    <p id="current-password-error" class="error-message hidden">Please enter your current password.</p>
+                </div>
+                <div class="form-group">
+                    <label for="new-password">New Password</label>
+                    <input type="password" id="new-password">
+                    <p id="new-password-error" class="error-message hidden">Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character.</p>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-new-password">Confirm New Password</label>
+                    <input type="password" id="confirm-new-password">
+                    <p id="confirm-new-password-error" class="error-message hidden">Passwords do not match.</p>
+                </div>
+                <button type="submit" class="save-button">Save Changes</button>
+                <div id="message-display" class="message hidden"></div>
+            </form>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-section-1">
+            <div class="phone-area">
+                <div class="phone-logo"><i class="fa-solid fa-phone" style="color: white;"></i></div>
+                <div class="phone-no"><p>- (+91) 9073435724</p></div>
+            </div>
+            <div class="email-area">
+                <div class="email-logo"><i class="fa-solid fa-envelope" style="color: white;"></i></div>
+                <div class="email"><p>- advaitachatterjee2020@gmail.com</p></div>
+            </div>
+            <div class="location-area">
+                <div class="location-logo"><i class="fa-solid fa-location-dot" style="color: white;"></i></div>
+                <div class="location"><p>- Ashokgarh, Kolkata, West Bengal - 700035</p></div>
+            </div>
+        </div>
+        <div class="footer-section-2">
+            <div class="profiles">
+                <i class="fa-brands fa-instagram profile-icons" style="color: white"></i>
+                <i class="fa-brands fa-facebook-f profile-icons" style="color: white"></i>
+                <i class="fa-brands fa-youtube profile-icons" style="color: white"></i>
+                <i class="fa-brands fa-snapchat profile-icons" style="color: white"></i>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function navigateToImmersive(id) {
+            window.location.hash = id;
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const currentPasswordInput = document.getElementById('current-password');
+            const newPasswordInput = document.getElementById('new-password');
+            const confirmNewPasswordInput = document.getElementById('confirm-new-password');
+            const form = document.getElementById('account-settings-form');
+            const messageDisplay = document.getElementById('message-display');
+            const nameError = document.getElementById('name-error');
+            const emailError = document.getElementById('email-error');
+            const currentPasswordError = document.getElementById('current-password-error');
+            const newPasswordError = document.getElementById('new-password-error');
+            const confirmNewPasswordError = document.getElementById('confirm-new-password-error');
+            let currentUser = JSON.parse(sessionStorage.getItem('currentUser')) || {
+                name: 'Your Name',
+                email: 'yourname@gmail.com',
+                password: 'User5678'
+            };
+            nameInput.value = currentUser.name;
+            emailInput.value = currentUser.email;
+            function showMessage(message, type) {
+                messageDisplay.textContent = message;
+                messageDisplay.className = `message ${type}`;
+                messageDisplay.classList.remove('hidden');
+                setTimeout(() => {
+                    messageDisplay.classList.add('hidden');
+                }, 3000);
+            }
+            function validateName() {
+                if (nameInput.value.trim() === '') {
+                    nameError.classList.remove('hidden');
+                    return false;
+                }
+                nameError.classList.add('hidden');
+                return true;
+            }
+            function validateEmail() {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(emailInput.value)) {
+                    emailError.classList.remove('hidden');
+                    return false;
+                }
+                emailError.classList.add('hidden');
+                return true;
+            }
+            function validateNewPassword() {
+                const password = newPasswordInput.value;
+                const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+={}\[\]:;<>,.?/~\\-]).{8,}$/;
+                if (password.length > 0 && !regex.test(password)) {
+                    newPasswordError.classList.remove('hidden');
+                    return false;
+                }
+                newPasswordError.classList.add('hidden');
+                return true;
+            }
+            function validateConfirmNewPassword() {
+                if (newPasswordInput.value !== confirmNewPasswordInput.value) {
+                    confirmNewPasswordError.classList.remove('hidden');
+                    return false;
+                }
+                confirmNewPasswordError.classList.add('hidden');
+                return true;
+            }
+            function validateCurrentPassword() {
+                if (currentPasswordInput.value === '') {
+                    currentPasswordError.classList.remove('hidden');
+                    return false;
+                }
+                if (currentPasswordInput.value !== currentUser.password) {
+                    currentPasswordError.textContent = 'Incorrect current password.';
+                    currentPasswordError.classList.remove('hidden');
+                    return false;
+                }
+                currentPasswordError.classList.add('hidden');
+                return true;
+            }
+            nameInput.addEventListener('input', validateName);
+            emailInput.addEventListener('input', validateEmail);
+            newPasswordInput.addEventListener('input', () => {
+                validateNewPassword();
+                validateConfirmNewPassword();
+            });
+            confirmNewPasswordInput.addEventListener('input', validateConfirmNewPassword);
+            currentPasswordInput.addEventListener('input', validateCurrentPassword);
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                let isValid = true;
+                isValid = validateName() && isValid;
+                isValid = validateEmail() && isValid;
+                const isPasswordChangeAttempted = currentPasswordInput.value !== '' ||
+                                                    newPasswordInput.value !== '' ||
+                                                    confirmNewPasswordInput.value !== '';
+                if (isPasswordChangeAttempted) {
+                    isValid = validateCurrentPassword() && isValid;
+                    isValid = validateNewPassword() && isValid;
+                    isValid = validateConfirmNewPassword() && isValid;
+                }
+                if (isValid) {
+                    currentUser.name = nameInput.value.trim();
+                    currentUser.email = emailInput.value.trim();
+                    if (newPasswordInput.value !== '') {
+                        currentUser.password = newPasswordInput.value;
+                    }
+                    sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    showMessage('Settings saved successfully!', 'success');
+                    currentPasswordInput.value = '';
+                    newPasswordInput.value = '';
+                    confirmNewPasswordInput.value = '';
+                } else {
+                    showMessage('Please correct the errors in the form.', 'error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

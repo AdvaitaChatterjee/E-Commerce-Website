@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Address Book</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: sans-serif;
+            background: radial-gradient(rgb(105, 42, 148), #311566);
+            min-height: 100vh;
+            width: 100vw;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            width: 48em;
+            margin-left: auto;
+            margin-right: auto;
+            margin: 2em;
+            padding: 1rem;
+            background-color: #fff;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-radius: 0.5rem;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            text-align: center;
+            color: #4338ca;
+            margin-bottom: 2rem;
+        }
+
+        .flex-center-mb-6 {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .add-contact-btn {
+            background-color: #4f46e5;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease-in-out;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        .add-contact-btn:hover {
+            background-color: #4338ca;
+        }
+
+        .add-contact-form-section {
+            background-color: #eef2ff;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease-in-out;
+            display: none;
+        }
+
+        .form-heading {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #3730a3;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            color: #374151;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input,
+        .form-textarea {
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            appearance: none;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            width: 95%;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            line-height: 1.25;
+            outline: none;
+            transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .form-input:focus,
+        .form-textarea:focus {
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.5);
+            border-color: transparent;
+        }
+        .form-textarea {
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            background-color: #059669;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease-in-out;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background-color: #047857;
+        }
+
+        .cancel-btn {
+            background-color: #9ca3af;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease-in-out;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        .cancel-btn:hover {
+            background-color: #6b7280;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            background-color: #fff;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: box-shadow 0.2s ease-in-out;
+        }
+        .contact-item:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-icon {
+            flex-shrink: 0;
+            color: #6366f1;
+            font-size: 1.875rem;
+        }
+
+        .contact-details {
+            flex-grow: 1;
+        }
+
+        .contact-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .contact-phone,
+        .contact-address {
+            color: #4b5563;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: flex;
+            align-items: center;
+        }
+        .contact-phone i,
+        .contact-address i {
+            margin-right: 0.5rem;
+            color: #818cf8;
+        }
+
+        .contact-actions {
+            flex-shrink: 0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 0.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            transition: background-color 0.2s ease-in-out;
+            border: none;
+            cursor: pointer;
+            color: #fff;
+        }
+        .action-btn.edit {
+            background-color: #3b82f6;
+        }
+        .action-btn.edit:hover {
+            background-color: #2563eb;
+        }
+        .action-btn.delete {
+            background-color: #ef4444;
+        }
+        .action-btn.delete:hover {
+            background-color: #dc2626;
+        }
+
+        .no-contacts-message {
+            text-align: center;
+            color: #6b7280;
+            padding: 1rem;
+        }
+
+        .confirmation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            transition: opacity 0.3s ease-in-out;
+            opacity: 0;
+        }
+        .confirmation-modal.visible {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            max-width: 24rem;
+            width: 100%;
+            transform: scale(0.95);
+            transition: transform 0.3s ease-in-out;
+        }
+        .confirmation-modal.visible .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            color: #ef4444;
+            font-size: 3.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-heading {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .modal-message {
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .confirm-delete-btn {
+            background-color: #dc2626;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease-in-out;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        .confirm-delete-btn:hover {
+            background-color: #b91c1c;
+        }
+
+        .cancel-delete-btn {
+            background-color: #9ca3af;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease-in-out;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        .cancel-delete-btn:hover {
+            background-color: #6b7280;
+        }
+
+        .message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .message-box.show {
+            display: block;
+            opacity: 1;
+        }
+        .message-box.bg-red-500 { background-color: #ef4444; }
+        .message-box.bg-green-500 { background-color: #22c55e; }
+        .message-box.bg-blue-500 { background-color: #3b82f6; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        a, a.visited{
+    text-decoration: none;
+    color: #ffffff;
+}
+.back-button{
+    font-size: 1.3em;
+    padding-left: 5%;
+    position: absolute;
+    font-weight: bold;
+}
+header {
+    width: 100%;
+    height: 4em;
+    background-color: #240449;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    position: sticky;
+    top: 0px;
+    z-index: 50;
+}
+
+footer {
+    height: 10em;
+    width: 100%;
+    background-color: #11001c;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: white;
+    margin-top: 10em;
+}
+
+.footer-section-1, .footer-section-2{
+    height: 8em;
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.phone-area, .email-area, .location-area {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.footer-section-2 {
+    align-items: center;
+}
+
+.profiles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2em;
+}
+
+.profile-icons {
+    font-size: 2em;
+}
+@media (max-width: 992px) {
+    footer {
+        flex-direction: column;
+        height: auto;
+        padding: 1em 0;
+    }
+    .footer-section-1, .footer-section-2{
+        width: 90%;
+        min-width: unset;
+        margin-top: 1em;
+        margin-bottom: 1em;
+        text-align: center;
+        align-items: center;
+    }
+    .phone-area, .email-area, .location-area {
+        justify-content: center;
+    }
+    .profiles {
+        justify-content: center;
+    }
+    
+}
+footer {
+    height: 10em;
+    width: 100%;
+    background-color: #11001c;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-section-1, .footer-section-2{
+    height: 5em;
+    width: 100%;
+    min-width: 200px;
+    padding: 0em;
+}
+
+.footer-section-1 {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: row;
+}
+
+.phone-area, .email-area, .location-area {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0em;
+    color: white;
+    margin-bottom: 0em;
+}
+
+.footer-section-2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profiles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2em;
+}
+
+.profile-icons {
+    font-size: 2em;
+    transition: transform 0.2s ease;
+}
+.profile-icons:hover {
+    transform: scale(1.1);
+    color: #f1f1f1;
+}
+
+@media (max-width: 768px) {
+        .footer-section-1, .footer-section-2 {
+        width: 90%;
+        align-items: center;
+    }
+
+    footer {
+        flex-direction: column;
+        height: auto;
+        padding: 20px 0;
+    }
+    .container{
+        width: 20em;
+    }
+    .form-input,
+        .form-textarea {
+            width: 87%;
+        }
+    }
+    @media (max-width: 1047px) {
+        .footer-section-1{
+            margin: 0;
+            flex-direction: column;
+            gap: 0;
+        }
+        .phone-area p, .email-area p, .location-area p{
+            margin: 0;
+        }
+    }
+    
+    </style>
+</head>
+<body class="antialiased">
+    
+    
+    <header>
+        <div class="back-button"><a href="profile.html" onclick="navigateToImmersive('shopping-cart-app');"><p><i class="fa-solid fa-arrow-left" style="color: #ffffff;"></i> Back To Profile Page</p></a></div>
+    </header>
+
+    <div id="messageBox" class="message-box"></div>
+    
+    <div class="container">
+        <h1>Address Book</h1>
+        
+        <div class="flex-center-mb-6">
+            <button id="showAddFormBtn" class="add-contact-btn">
+                <i class="fas fa-plus-circle"></i>
+                <span>Add New Contact</span>
+            </button>
+        </div>
+        
+        <div id="addContactForm" class="add-contact-form-section">
+            <h2 class="form-heading">Contact Details</h2>
+            <form id="contactForm" class="form-group">
+                <div class="form-group">
+                    <label for="fullName" class="form-label">Full Name:</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Username" required
+                           class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="phone" class="form-label">Phone Number:</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required
+                           class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="address" class="form-label">Address:</label>
+                    <textarea id="address" name="address" rows="3" placeholder="Your Address"
+                              class="form-textarea"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="submitContactBtn" class="submit-btn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Submit New Contact</span>
+                    </button>
+                    <button type="button" id="cancelFormBtn" class="cancel-btn">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Cancel</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div id="contactList" class="contact-list">
+            <div class="no-contacts-message" id="noContactsMessage">
+                No contacts yet. Click "Add New Contact" to get started!
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmationModal" class="confirmation-modal">
+        <div class="modal-content">
+            <i class="fas fa-exclamation-triangle modal-icon"></i>
+            <h3 class="modal-heading">Confirm Deletion</h3>
+            <p class="modal-message">Are you sure you want to delete this contact? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="confirmDeleteBtn" class="confirm-delete-btn">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>Delete</span>
+                </button>
+                <button id="cancelDeleteBtn" class="cancel-delete-btn">
+                    <i class="fas fa-times-circle"></i>
+                    <span>Cancel</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+        <footer>
+        <div class="footer-section-1">
+            <div class="phone-area">
+                <div class="phone-logo"><i class="fa-solid fa-phone" style="color: white;"></i></div>
+                <div class="phone-no"><p>- (+91) 9073435724</p></div>
+            </div>
+            <div class="email-area">
+                <div class="email-logo"><i class="fa-solid fa-envelope" style="color: white;"></i></div>
+                <div class="email"><p>- advaitachatterjee2020@gmail.com</p></div>
+            </div>
+            <div class="location-area">
+                <div class="location-logo"><i class="fa-solid fa-location-dot" style="color: white;"></i></div>
+                <div class="location"><p>- Ashokgarh, Kolkata, West Bengal - 700035</p></div>
+            </div>
+        </div>
+        <div class="footer-section-2">
+            <div class="profiles">
+                <i class="fa-brands fa-instagram profile-icons" style="color: white"></i>
+                <i class="fa-brands fa-facebook-f profile-icons" style="color: white"></i>
+                <i class="fa-brands fa-youtube profile-icons" style="color: white"></i>
+                <i class="fa-brands fa-snapchat profile-icons" style="color: white"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showMessageBox(message, type = 'error') {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.textContent = message;
+            messageBox.className = 'message-box show';
+            if (type === 'error') {
+                messageBox.classList.add('bg-red-500');
+            } else if (type === 'success') {
+                messageBox.classList.add('bg-green-500');
+            } else {
+                messageBox.classList.add('bg-blue-500');
+            }
+
+            setTimeout(() => {
+                messageBox.classList.remove('show');
+                setTimeout(() => messageBox.textContent = '', 300);
+            }, 3000);
+        }
+
+        const contactForm = document.getElementById('contactForm');
+        const contactListDiv = document.getElementById('contactList');
+        const submitContactBtn = document.getElementById('submitContactBtn');
+        const addContactFormSection = document.getElementById('addContactForm');
+        const showAddFormBtn = document.getElementById('showAddFormBtn');
+        const cancelFormBtn = document.getElementById('cancelFormBtn');
+        const fullNameInput = document.getElementById('fullName');
+        const phoneInput = document.getElementById('phone');
+        const addressInput = document.getElementById('address');
+        const confirmationModal = document.getElementById('confirmationModal');
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+        const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+        const noContactsMessage = document.getElementById('noContactsMessage');
+
+        let editingContactId = null;
+        let contactToDelete = null;
+
+        function updateNoContactsMessage() {
+            const hasActualContacts = Array.from(contactListDiv.children).some(child => child.id !== 'noContactsMessage');
+            if (hasActualContacts) {
+                noContactsMessage.style.display = 'none';
+            } else {
+                noContactsMessage.style.display = 'block';
+            }
+        }
+
+        function createContactItem(id, fullName, phone, address) {
+            const contactItem = document.createElement('div');
+            contactItem.classList.add('contact-item');
+            contactItem.dataset.id = id;
+            contactItem.innerHTML = `
+                <div class="contact-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="contact-details">
+                    <h4 class="contact-name">${fullName}</h4>
+                    <p class="contact-phone"><i class="fas fa-phone-alt"></i> ${phone}</p>
+                    <p class="contact-address"><i class="fas fa-map-marker-alt"></i> ${address || 'N/A'}</p>
+                </div>
+                <div class="contact-actions">
+                    <button class="action-btn edit" title="Edit Contact" data-action="edit">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="action-btn delete" title="Delete Contact" data-action="delete">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
+            `;
+            return contactItem;
+        }
+
+        function showForm() {
+            addContactFormSection.style.display = 'block';
+            addContactFormSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function openNewContactForm() {
+            contactForm.reset();
+            editingContactId = null;
+            submitContactBtn.innerHTML = '<i class="fas fa-plus-circle"></i> Submit New Contact';
+            showForm();
+        }
+
+        function hideForm() {
+            addContactFormSection.style.display = 'none';
+            editingContactId = null;
+        }
+
+        function showConfirmationModal(contactItem) {
+            contactToDelete = contactItem;
+            confirmationModal.classList.add('visible');
+            confirmationModal.classList.remove('opacity-0');
+            confirmationModal.querySelector('.modal-content').style.transform = 'scale(1)';
+        }
+
+        function hideConfirmationModal() {
+            confirmationModal.classList.remove('visible');
+            confirmationModal.classList.add('opacity-0');
+            confirmationModal.querySelector('.modal-content').style.transform = 'scale(0.95)';
+            contactToDelete = null;
+        }
+
+        showAddFormBtn.addEventListener('click', openNewContactForm);
+
+        cancelFormBtn.addEventListener('click', hideForm);
+
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const fullName = fullNameInput.value.trim();
+            const phone = phoneInput.value.trim();
+            const address = addressInput.value.trim();
+
+            if (!fullName || !phone) {
+                showMessageBox("Full Name and Phone Number are required.", 'error');
+                return;
+            }
+
+            if (editingContactId) {
+                const existingContactItem = document.querySelector(`.contact-item[data-id="${editingContactId}"]`);
+                if (existingContactItem) {
+                    existingContactItem.querySelector('.contact-name').textContent = fullName;
+                    existingContactItem.querySelector('.contact-phone').innerHTML = `<i class="fas fa-phone-alt"></i> ${phone}`;
+                    existingContactItem.querySelector('.contact-address').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${address || 'N/A'}`;
+                    showMessageBox("Contact updated successfully!", 'success');
+                }
+            } else {
+                const newId = Date.now().toString();
+                const newContactItem = createContactItem(newId, fullName, phone, address);
+                contactListDiv.appendChild(newContactItem);
+                showMessageBox("Contact added successfully!", 'success');
+            }
+
+            contactForm.reset();
+            hideForm();
+            updateNoContactsMessage();
+        });
+
+        contactListDiv.addEventListener('click', function(event) {
+            const targetButton = event.target.closest('.action-btn');
+            if (targetButton) {
+                const action = targetButton.dataset.action;
+                const contactItem = targetButton.closest('.contact-item');
+                const contactId = contactItem.dataset.id;
+
+                if (action === 'delete') {
+                    showConfirmationModal(contactItem);
+                } else if (action === 'edit') {
+                    const name = contactItem.querySelector('.contact-name').textContent;
+                    const phoneElement = contactItem.querySelector('.contact-phone');
+                    const phoneText = phoneElement ? phoneElement.textContent.replace(/[\s\S]*?(?=\+?\d)/, '').trim() : '';
+                    
+                    const addressElement = contactItem.querySelector('.contact-address');
+                    const addressText = addressElement ? addressElement.textContent.replace(/[\s\S]*?(?=\w)/, '').trim() : '';
+
+                    fullNameInput.value = name;
+                    phoneInput.value = phoneText;
+                    addressInput.value = addressText === 'N/A' ? '' : addressText;
+                    
+                    editingContactId = contactId;
+                    submitContactBtn.innerHTML = '<i class="fas fa-save"></i> Update Contact';
+                    showForm();
+                    fullNameInput.value = name;
+                    phoneInput.value = phoneText;
+                    addressInput.value = addressText === 'N/A' ? '' : addressText;
+                }
+            }
+        });
+
+        confirmDeleteBtn.addEventListener('click', function() {
+            if (contactToDelete) {
+                const contactId = contactToDelete.dataset.id;
+                contactToDelete.remove();
+                showMessageBox("Contact deleted successfully!", 'success');
+
+                if (editingContactId === contactId) {
+                    contactForm.reset();
+                    editingContactId = null;
+                    submitContactBtn.innerHTML = '<i class="fas fa-plus-circle"></i> Submit New Contact';
+                    hideForm();
+                }
+            }
+            hideConfirmationModal();
+            updateNoContactsMessage();
+        });
+
+        cancelDeleteBtn.addEventListener('click', hideConfirmationModal);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            hideForm();
+            updateNoContactsMessage();
+        });
+    </script>
+</body>
+</html>
